@@ -1,0 +1,86 @@
+.art {
+    --art-soft: var(--fill);
+    --art-mid: var(--line);
+    --art-stop: 215 0 21;
+}
+
+[data-theme="dark"] .art {
+    --art-soft: 50 50 55;
+    --art-mid: 92 92 99;
+    --art-stop: 255 69 58;
+}
+
+.art .art-flow {
+    stroke-dasharray: 0 24;
+    stroke-linecap: round;
+}
+
+.art .art-progress {
+    transform: scaleX(0.6);
+    transform-box: fill-box;
+    transform-origin: left;
+}
+
+.art .art-moved {
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .art .art-progress {
+        animation: art-progress 7s ease-in-out infinite;
+    }
+
+    .art .art-moving {
+        animation: art-moving 7s steps(1) infinite;
+    }
+
+    .art .art-moved {
+        animation: art-moved 7s steps(1) infinite;
+    }
+
+    .art .art-flow {
+        animation: art-flow 1.6s linear infinite;
+    }
+
+    .art .art-fast {
+        animation-duration: 0.8s;
+    }
+
+    .art .art-back {
+        animation-direction: reverse;
+    }
+
+    [data-paused="true"] .art * {
+        animation-play-state: paused;
+    }
+}
+
+@keyframes art-progress {
+    from {
+        transform: scaleX(0);
+    }
+    70%,
+    100% {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes art-moving {
+    70%,
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes art-moved {
+    70%,
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes art-flow {
+    to {
+        stroke-dashoffset: -24;
+    }
+}

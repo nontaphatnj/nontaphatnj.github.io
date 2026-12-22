@@ -1,0 +1,16 @@
+/* The resume stays black on white, also in dark mode. */
+:root {
+    color-scheme: light;
+    /* Not the system font: its PDF text breaks in the middle of words when copied. */
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #fff;
+    color: #000;
+}
+
+@page {
+    size: A4;
+    margin: 9mm 14mm;
+}
